@@ -1,4 +1,4 @@
-import { personalInfo, masthead, ledger, experience } from "@/data/portfolio";
+import { personalInfo, masthead, ledger } from "@/data/portfolio";
 import { FiGithub, FiLinkedin, FiMail, FiArrowDown } from "react-icons/fi";
 import Portrait from "@/components/Portrait";
 
@@ -24,9 +24,17 @@ export default function Brief() {
               {masthead.sub}
             </p>
 
-            <p className="mt-5 max-w-[50ch] text-[15.5px] leading-relaxed text-soft">
+            <p className="mt-5 max-w-[52ch] text-[15.5px] leading-relaxed text-soft">
+              {masthead.nowBefore}
+              <span className="text-vermilion">{masthead.nowHighlight}</span>
+              {masthead.nowAfter}
+            </p>
+
+            <p className="mt-3 max-w-[52ch] text-[15.5px] leading-relaxed text-soft">
               {masthead.lede}
             </p>
+
+            <p className="marginalia mt-4 text-[17px]">{masthead.kicker}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2">
               <a
@@ -76,18 +84,6 @@ export default function Brief() {
           </div>
         </div>
 
-        {/* full width, so it stays two lines and clears the fold */}
-        <div className="mt-8 flex flex-col gap-2 border-t border-rule pt-5 md:flex-row md:items-baseline md:gap-8">
-          <p className="stamp shrink-0 text-faint">{experience.stamp}</p>
-          <div>
-            <p className="text-[15px] leading-snug text-ink">{experience.line}</p>
-            <p className="mt-1.5 max-w-[92ch] text-[15px] leading-relaxed text-soft">
-              {experience.noteBefore}
-              <span className="text-vermilion">{experience.highlight}</span>
-              {experience.noteAfter}
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );

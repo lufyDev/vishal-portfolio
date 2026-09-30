@@ -1,6 +1,6 @@
 import Image from "next/image";
 import campus from "@/public/campus.webp";
-import { education, about, offTheClock } from "@/data/portfolio";
+import { education, about } from "@/data/portfolio";
 
 /* One screen, one photo. The school reads over the open sky top-left;
  * the short about sits bottom-right, where the tree line is already dark
@@ -52,7 +52,7 @@ export default function Education() {
         style={{ background: "linear-gradient(to top, var(--paper), transparent)" }}
       />
 
-      <div className="mx-auto flex min-h-[620px] max-w-[1120px] flex-col justify-between gap-16 px-5 py-20 md:min-h-[660px] md:px-10 md:py-24">
+      <div className="mx-auto flex min-h-[580px] max-w-[1120px] flex-col justify-between gap-12 px-5 py-16 md:min-h-[620px] md:px-10 md:py-20">
         <div>
           <p className="stamp mb-5" style={{ color: OVER_ACCENT }}>
             {education.stamp}
@@ -80,20 +80,23 @@ export default function Education() {
         </div>
 
         {/* bottom right, on the tree line, no panel */}
-        <div className="max-w-[46ch] md:ml-auto">
+        <div className="max-w-[36ch] md:ml-auto">
           <p className="stamp mb-3.5" style={{ color: OVER_ACCENT }}>
             {about.stamp}
           </p>
-          <p className="text-[16px] leading-relaxed" style={{ color: OVER }}>
+          <p className="text-[15.5px] leading-relaxed" style={{ color: OVER }}>
             {about.text}
           </p>
 
-          {offTheClock.map((o) => (
-            <p key={o.stamp} className="marginalia mt-4 text-[17px]" style={{ color: OVER_SOFT }}>
-              {o.text}
-            </p>
-          ))}
+          <p className="mt-5 text-[15px] leading-snug" style={{ color: OVER_SOFT }}>
+            {about.now}
+          </p>
+
+          <p className="marginalia mt-3 text-[17px]" style={{ color: OVER_SOFT }}>
+            Also: {about.interests}
+          </p>
         </div>
+
       </div>
     </section>
   );

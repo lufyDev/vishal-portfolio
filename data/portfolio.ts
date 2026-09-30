@@ -31,6 +31,9 @@ export const masthead = {
   role: "Software Engineer",
   headline: "I turn business problems into working systems.",
   sub: "And then I make sure they keep working.",
+  nowBefore: "Right now that means car presentation videos for dealers — I build the pipeline that turns a listing into a finished, narrated video in ",
+  nowHighlight: "about three minutes",
+  nowAfter: ", with nobody touching it.",
   lede: "Event-driven backends, queues and pipelines — the parts that decide whether a product survives its own traffic.",
   kicker: "I move fast. I also care about getting it right.",
 };
@@ -39,14 +42,6 @@ export const ledger = [
   { value: "2.3 yrs", label: "building and running systems in production" },
   { value: "1000+", label: "videos a month through the pipeline I own" },
 ];
-
-export const experience = {
-  stamp: "Right now",
-  line: "Software engineer at an AI automotive company \u00b7 since June 2024",
-  noteBefore: "I own the feature video presentation pipeline end to end. It turns a request into a finished, narrated video in ",
-  highlight: "about three minutes",
-  noteAfter: " \u2014 with nobody touching it.",
-};
 
 /* ------------------------------ how I work ------------------------- */
 /* The actual sequence, in order. Not a values list. */
@@ -593,15 +588,10 @@ export const leverage = {
 
 export const about = {
   stamp: "About",
-  text: "I build AI products end to end — pipeline, backend, frontend, and keeping them running once they are live. Outside work I build things properly to learn them: a phone assistant, a trip planner, whatever I get curious about.",
+  text: "I build AI products end to end — pipeline, backend, frontend, and keeping them running once they are live. Outside work I build things to learn them properly.",
+  now: "Software engineer at an AI automotive company, since June 2024.",
+  interests: "Music, fitness, filmmaking, football.",
 };
-
-export const offTheClock = [
-  {
-    stamp: "Off the clock",
-    text: "Guitar, singing, slowly learning to produce. Football \u2014 playing, not watching.",
-  },
-];
 
 /* ------------------------------ contact --------------------------- */
 
