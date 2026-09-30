@@ -47,7 +47,7 @@ const corners = [
 
 export default function Portrait() {
   return (
-    <figure className="portrait relative mx-auto w-full max-w-[330px] lg:mx-0">
+    <figure className="portrait relative mx-auto w-full max-w-[288px] lg:mx-0">
       <div className="relative">
         {/* a dimension line down the left edge, the way a drawing is marked up */}
         <div

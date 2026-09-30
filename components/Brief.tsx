@@ -24,13 +24,11 @@ export default function Brief() {
               {masthead.sub}
             </p>
 
-            <p className="mt-6 max-w-[50ch] text-[16px] leading-relaxed text-soft">
+            <p className="mt-5 max-w-[50ch] text-[15.5px] leading-relaxed text-soft">
               {masthead.lede}
             </p>
 
-            <p className="marginalia mt-3 text-[17px]">{masthead.kicker}</p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-2">
+            <div className="mt-7 flex flex-wrap items-center gap-2">
               <a
                 href="#work"
                 className="stamp flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-paper transition-colors hover:border-vermilion hover:bg-vermilion"
@@ -64,7 +62,7 @@ export default function Brief() {
           <div className="lg:pt-3">
             <Portrait />
 
-            <div className="mt-7 grid grid-cols-2 gap-px border border-rule bg-rule">
+            <div className="mt-6 grid grid-cols-2 gap-px border border-rule bg-rule">
               {ledger.map((l) => (
                 <div key={l.value} className="bg-raised px-4 py-4">
                   <p className="value text-[clamp(1.3rem,2.6vw,1.75rem)] leading-none text-vermilion">
@@ -75,15 +73,19 @@ export default function Brief() {
               ))}
             </div>
 
-            <div className="mt-7 border-t border-rule pt-5">
-              <p className="stamp mb-2 text-faint">{experience.stamp}</p>
-              <p className="text-[14.5px] leading-snug text-ink">{experience.line}</p>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-soft">
-                {experience.noteBefore}
-                <span className="text-vermilion">{experience.highlight}</span>
-                {experience.noteAfter}
-              </p>
-            </div>
+          </div>
+        </div>
+
+        {/* full width, so it stays two lines and clears the fold */}
+        <div className="mt-8 flex flex-col gap-2 border-t border-rule pt-5 md:flex-row md:items-baseline md:gap-8">
+          <p className="stamp shrink-0 text-faint">{experience.stamp}</p>
+          <div>
+            <p className="text-[15px] leading-snug text-ink">{experience.line}</p>
+            <p className="mt-1.5 max-w-[92ch] text-[15px] leading-relaxed text-soft">
+              {experience.noteBefore}
+              <span className="text-vermilion">{experience.highlight}</span>
+              {experience.noteAfter}
+            </p>
           </div>
         </div>
       </div>
