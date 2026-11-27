@@ -603,7 +603,9 @@ export type Project = {
   name: string;
   tagline: string;
   span: string;
-  state: "live" | "private";
+  // "source" = public code, nothing deployed yet. Distinct from "private",
+  // which means the code isn't shareable — a padlock on an open repo is a lie.
+  state: "live" | "private" | "source";
   stateLabel: string;
   summary: string;
   note: string;
@@ -664,6 +666,31 @@ export const projects: Project[] = [
         kind: "live",
       },
       { label: "Repo", href: "https://github.com/lufyDev/mini-claude", kind: "repo" },
+    ],
+  },
+
+  {
+    n: "03",
+    name: "itinerary-cc",
+    tagline: "The same product, built the other way round",
+    span: "2026",
+    state: "source",
+    stateLabel: "Source",
+    summary:
+      "I rebuilt ItineraryAI without writing the agent. Claude Code runs as a background process and does the thinking; this project tells it what a good trip looks like, records every step it takes into a database, and enforces the rules it is supposed to follow. The page shows the whole trace — what it looked up, what it delegated to a reviewer, what came back — and because every step was saved as it happened, a finished run can be played back later at the speed it originally ran.",
+    note:
+      "Three of the rules are no longer written in the instructions. A written rule is a request the model can decline, and one of mine — review the plan at most twice — it quietly ignored on a run that cost 54 cents and produced nothing. Those three now live in code that runs before the agent acts, so the third review simply does not happen.",
+    shot: "itinerary-cc",
+    shotAlt:
+      "The itinerary-cc trace UI — a list of past runs with their cost and status on the left, and on the right the live trace of one run: memory lookups, a schema read, and a line reading 'guards: 7 checks, 0 blocked'.",
+    stack: ["Python", "Claude Code", "Postgres", "LISTEN/NOTIFY", "SSE", "MCP", "Docker"],
+    links: [
+      { label: "Repo", href: "https://github.com/lufyDev/itinerary-cc", kind: "repo" },
+      {
+        label: "What I learned, in order",
+        href: "https://github.com/lufyDev/itinerary-cc/tree/main/notes",
+        kind: "repo",
+      },
     ],
   },
 

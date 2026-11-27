@@ -4,6 +4,7 @@ import { Section, SectionHead } from "@/components/Chrome";
 import { FiArrowUpRight, FiGithub, FiArrowUp, FiLock } from "react-icons/fi";
 import itineraryaiShot from "@/public/shots/itineraryai.jpg";
 import miniClaudeShot from "@/public/shots/mini-claude.jpg";
+import itineraryCcShot from "@/public/shots/itinerary-cc.jpg";
 
 /* One plate per project, each a screenshot above the write-up: index, live/private
  * state, what it is, the one decision worth reading, what it's built
@@ -12,6 +13,7 @@ import miniClaudeShot from "@/public/shots/mini-claude.jpg";
 const shots: Record<string, StaticImageData> = {
   itineraryai: itineraryaiShot,
   "mini-claude": miniClaudeShot,
+  "itinerary-cc": itineraryCcShot,
 };
 
 function StateMark({ p }: { p: Project }) {
@@ -25,6 +27,8 @@ function StateMark({ p }: { p: Project }) {
           style={{ background: "var(--vermilion)" }}
           aria-hidden
         />
+      ) : p.state === "source" ? (
+        <FiGithub size={10} className="text-faint" aria-hidden />
       ) : (
         <FiLock size={10} className="text-faint" aria-hidden />
       )}
