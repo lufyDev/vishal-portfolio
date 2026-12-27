@@ -17,7 +17,9 @@ const PER_DAY = Number(process.env.AGENT_SESSIONS_PER_DAY || 8);
 
 async function turnstileOk(token: unknown, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return process.env.NODE_ENV !== "production"; // required in prod
+  // Optional: off when no secret is set. Without it, the per-IP and daily caps
+  // below plus the OpenAI project's hard budget are what bound the spend.
+  if (!secret) return true;
   if (typeof token !== "string" || !token) return false;
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
