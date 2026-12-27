@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/check-profile.mjs",
+    "check:profile": "node scripts/check-profile.mjs",
+    "test:agent": "tsx scripts/test-agent.ts",
+    "eval:agent": "tsx --env-file=.env.local scripts/eval-agent.ts",
+    "agent:logs": "tsx scripts/agent-logs.ts"
   },
   "dependencies": {
     "next": "16.1.6",
@@ -19,9 +24,12 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "ws": "^8.23.4"
   }
 }

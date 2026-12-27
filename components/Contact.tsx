@@ -1,6 +1,7 @@
 import { contact, personalInfo } from "@/data/portfolio";
 import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight } from "react-icons/fi";
 import { FaXTwitter } from "react-icons/fa6";
+import { AgentButton, AGENT_ON } from "@/components/agent/VoiceAgent";
 
 const lines = [
   { icon: FiMail, label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}` },
@@ -28,6 +29,12 @@ export default function Contact() {
               I&apos;ll happily argue the other side of anything on this page. Most of what I know
               came from being wrong out loud.
             </p>
+            {AGENT_ON && (
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <AgentButton label="Or ask my agent" />
+                <span className="text-[13px] text-faint">Voice, about 4 minutes. It can pass me a message.</span>
+              </div>
+            )}
           </div>
 
           <div className="min-w-0 border-t border-rule">
