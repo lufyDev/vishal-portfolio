@@ -1,6 +1,7 @@
 import { personalInfo, masthead, ledger, experience } from "@/data/portfolio";
 import { FiGithub, FiLinkedin, FiMail, FiArrowDown } from "react-icons/fi";
 import Portrait from "@/components/Portrait";
+import { AgentButton } from "@/components/agent/VoiceAgent";
 
 export default function Brief() {
   return (
@@ -37,6 +38,7 @@ export default function Brief() {
               >
                 See the work <FiArrowDown size={12} />
               </a>
+              <AgentButton />
               <a
                 href={personalInfo.resumeUrl}
                 className="stamp border border-rule px-4 py-3 text-soft transition-colors hover:border-ink hover:text-ink"

@@ -9,6 +9,7 @@ import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import Loader from "@/components/Loader";
 import Contact from "@/components/Contact";
+import VoiceAgent from "@/components/agent/VoiceAgent";
 import { personalInfo, masthead } from "@/data/portfolio";
 
 const description =
@@ -40,6 +41,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <VoiceAgent />
     </>
   );
 }
